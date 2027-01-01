@@ -443,8 +443,8 @@ public class ShellViewModel : Conductor<IScreen>, IHandle<ProfileSettingsEvent>
                 
                 string hotkeyID = profileViewModel.Guid.ToString();
                 _hotkeyManager.AddOrReplace(
-                    profileViewModel.Name, 
-                    keyGesture, 
+                    hotkeyID,
+                    keyGesture,
                     (s, e) => ActivateProfile(profileViewModel)); 
 
                 _hotkeyToProfile[profileViewModel.Guid.ToString().GetHashCode()] = profileViewModel;

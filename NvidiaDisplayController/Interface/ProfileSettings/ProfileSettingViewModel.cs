@@ -2,15 +2,13 @@
 using System.Windows.Input;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Caliburn.Micro;
 using NvidiaDisplayController.Objects.Entities;
-using NvidiaDisplayController.Objects.HandleEvents;
 
 namespace NvidiaDisplayController.Interface.ProfileSettings;
 
-public class ProfileSettingViewModel : Screen, IHandle<RevertEvent>
+public class ProfileSettingViewModel : Screen
 {
     private readonly IEventAggregator _eventAggregator;
     private readonly Profile _profile;
@@ -30,12 +28,14 @@ public class ProfileSettingViewModel : Screen, IHandle<RevertEvent>
 
         SetOriginalSettings(profileSetting);
         LoadHotkeySettings();
-        _eventAggregator.SubscribeOnPublishedThread(this);
     }
 
     public ProfileSetting ProfileSetting { get; }
 
     public bool IsDefault { get; }
+
+    // True while there are changes that have not been saved with Update.
+    public bool IsDirty { get; private set; }
     
     public List<Key> AvailableKeys { get; } = new()
     {
@@ -143,19 +143,18 @@ public class ProfileSettingViewModel : Screen, IHandle<RevertEvent>
         }
     }
 
-    public Task HandleAsync(RevertEvent message, CancellationToken cancellationToken)
+    public void Revert()
     {
         _resetting = true;
         {
             Brightness = _originalSettings.Brightness;
             Contrast = _originalSettings.Contrast;
             Gamma = _originalSettings.Gamma;
+            DigitalVibrance = _originalSettings.DigitalVibrance;
         }
         _resetting = false;
 
-        Publish(false);
-
-        return Task.CompletedTask;
+        IsDirty = false;
     }
 
     private void LoadHotkeySettings()
@@ -218,15 +217,18 @@ public class ProfileSettingViewModel : Screen, IHandle<RevertEvent>
             profileSetting.Gamma, profileSetting.DigitalVibrance);
     }
 
-    private void Publish(bool value = true)
+    private void Publish()
     {
-        if (!_resetting)
-            Task.Run(async () => await _eventAggregator.PublishOnCurrentThreadAsync(new ProfileSettingsEvent(value)));
+        if (_resetting) return;
+
+        IsDirty = true;
+        Task.Run(async () => await _eventAggregator.PublishOnCurrentThreadAsync(new ProfileSettingsEvent(true)));
     }
 
     public void IsUpdated()
     {
         SetOriginalSettings(ProfileSetting);
+        IsDirty = false;
     }
 }
 

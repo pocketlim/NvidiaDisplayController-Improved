@@ -15,6 +15,7 @@ public class ProfileViewModel : Screen
     private bool _callEvent;
     private bool _isSelected;
     private ProfileSettingViewModel? _profileSettings;
+    private ProfileSettingViewModel? _profileSettingsPanel;
 
     public ProfileViewModel(Profile profile, MonitorViewModel monitorViewModel,
         IProfileSettingViewModelFactory profileSettingViewModelFactory)
@@ -86,8 +87,10 @@ public class ProfileViewModel : Screen
 
     private void BuildProfileSettings()
     {
-        ProfileSettings = _profileSettingViewModelFactory
+        // Keep one panel per profile so it remembers its last updated values when another profile is selected.
+        _profileSettingsPanel ??= _profileSettingViewModelFactory
             .Create(Profile.ProfileSetting, Profile.IsDefault, Profile);
+        ProfileSettings = _profileSettingsPanel;
     }
 
     public void IsUpdated()

@@ -39,8 +39,6 @@ All the data is stored where the executable resides (\InstallLocation\Data\Data.
 
 ## Screenshot
 
-![App Screenshot](https://github.com/therealmariolaurianti/NvidiaDisplayController/assets/25336894/8be460e9-f572-498b-99fe-89fe6a8a722d/468x300?text=App+Screenshot+Here)
+<img width="271" height="126" alt="example-taskbar" src="https://github.com/user-attachments/assets/955a30ad-5b3c-4f70-b820-c7b904b05378" />
 
-![App Screenshot](https://github.com/therealmariolaurianti/NvidiaDisplayController/assets/25336894/cc1304d0-23fb-452f-8c91-10f87f412800/468x300?text=App+Screenshot+Here)
-
-
+<img width="600" height="593" alt="example-image" src="https://github.com/user-attachments/assets/d3c11a16-2c8c-4f97-b332-4c78a315b994" />

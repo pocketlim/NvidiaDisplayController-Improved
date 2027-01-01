@@ -30,11 +30,16 @@ public class DataController
             PreserveReferencesHandling = PreserveReferencesHandling.Objects
         });
 
+        Directory.CreateDirectory(Path.GetDirectoryName(DataPath)!);
         File.WriteAllText(DataPath, serializeObject);
     }
 
     public Result<Computer> Load()
     {
+        // Nothing is saved yet on first launch, so let the caller create it.
+        if (!File.Exists(DataPath))
+            return Result.Fail(new Error("No saved data."));
+
         using StreamReader reader = new(DataPath);
         {
             var json = reader.ReadToEnd();

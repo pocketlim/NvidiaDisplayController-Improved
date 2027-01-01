@@ -25,7 +25,8 @@ public class DisplayController
             display.GammaRamp =
                 new DisplayGammaRamp(profileSetting.Brightness, profileSetting.Contrast, profileSetting.Gamma);
             if (nvidiaMonitor is not null)
-                nvidiaMonitor.DigitalVibranceControl.NormalizedLevel = profileSetting.DigitalVibrance - .3;
+                // NormalizedLevel runs from -1 to 1 with 0 as NVIDIA's default, so 50% must map to 0.
+                nvidiaMonitor.DigitalVibranceControl.NormalizedLevel = (profileSetting.DigitalVibrance - .5) * 2;
         }
         catch (Exception e)
         {

@@ -18,7 +18,6 @@ using NvidiaDisplayController.Interface.Profiles;
 using NvidiaDisplayController.Objects.Entities;
 using NvidiaDisplayController.Objects.Factories;
 using NvidiaDisplayController.Objects.Factories.Interfaces;
-using NvidiaDisplayController.Objects.HandleEvents;
 using System.Windows.Input;
 using NHotkey.Wpf;
 using Monitor = NvidiaDisplayController.Objects.Entities.Monitor;
@@ -284,8 +283,13 @@ public class ShellViewModel : Conductor<IScreen>, IHandle<ProfileSettingsEvent>
                 profileViewModel.UnSelect();
         }
 
-        ProfileSettingsIsDirty = false;
+        RefreshProfileSettingsIsDirty();
         NotifyOfPropertyChange(nameof(CanApply));
+    }
+
+    private void RefreshProfileSettingsIsDirty()
+    {
+        ProfileSettingsIsDirty = SelectedProfile?.ProfileSettings?.IsDirty ?? false;
     }
 
     private void OnProfileRemoved(Guid guid)
@@ -325,6 +329,8 @@ public class ShellViewModel : Conductor<IScreen>, IHandle<ProfileSettingsEvent>
         SelectedProfile = SelectedMonitor?.Profiles.SingleOrDefault(p => p.IsActive);
         if (SelectedProfile is not null)
             SelectedProfile.IsSelected = true;
+
+        RefreshProfileSettingsIsDirty();
     }
 
     public void AddProfile()
@@ -359,7 +365,6 @@ public class ShellViewModel : Conductor<IScreen>, IHandle<ProfileSettingsEvent>
         SetActiveProfile();
         Write();
 
-        ProfileSettingsIsDirty = false;
         GlobalEvents.UpdateToolTip.Invoke();
     }
 
@@ -372,7 +377,11 @@ public class ShellViewModel : Conductor<IScreen>, IHandle<ProfileSettingsEvent>
 
     public void Revert()
     {
-        Task.Run(async () => await _eventAggregator.PublishOnCurrentThreadAsync(new RevertEvent()));
+        SelectedProfile!.ProfileSettings!.Revert();
+        ProfileSettingsIsDirty = false;
+
+        // Apply also saves, so save again or the cancelled values would come back after a restart.
+        Write();
     }
 
     public void Update()

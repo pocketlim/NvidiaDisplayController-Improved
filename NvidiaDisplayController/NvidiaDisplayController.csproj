@@ -6,13 +6,12 @@
         <UseWPF>true</UseWPF>
         <Nullable>enable</Nullable>
         <ApplicationIcon>Resources\desktop.ico</ApplicationIcon>
-        <UseWindowsForms>True</UseWindowsForms>
+        <UseWindowsForms>true</UseWindowsForms>
         <Company>MarioLaurianti</Company>
         <AssemblyVersion>1.0.0.0</AssemblyVersion>
         <FileVersion>1.0.0.0</FileVersion>
         <Title>Nvidia Display Controller</Title>
         <RepositoryUrl>https://github.com/therealmariolaurianti/NvidiaDisplayController</RepositoryUrl>
-        <EnableWindowsTargeting>true</EnableWindowsTargeting>
     </PropertyGroup>
 
     <ItemGroup>
